@@ -37,7 +37,7 @@ jobs:
           node-version: '22'
 
       - name: Install web dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web assets & desktop server bundle
         run: |
@@ -46,7 +46,7 @@ jobs:
 
       - name: Install Electron packager dependencies
         working-directory: electron
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Package desktop installer
         working-directory: electron
