@@ -1,0 +1,6 @@
+{
+  "name": "Silverroom Photo Booth",
+  "description": "Self-service photo booth studio with custom photo layout templates, real-time camera filters, and 300 DPI physical print output.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

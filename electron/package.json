@@ -1,0 +1,81 @@
+{
+  "name": "snappy-photobooth-desktop",
+  "productName": "Snappy PhotoBooth",
+  "version": "1.0.0",
+  "description": "Self-service photo booth studio desktop app with direct silent OS printing.",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "pack": "electron-builder --dir",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.snappyphotobooth.studio",
+    "productName": "Snappy PhotoBooth",
+    "asar": false,
+    "directories": {
+      "output": "../release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "bundle/**/*",
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Snappy-PhotoBooth-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Snappy PhotoBooth"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.photography",
+      "hardenedRuntime": false,
+      "artifactName": "Snappy-PhotoBooth-Mac-${version}-${arch}.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Snappy PhotoBooth requires camera access for live photo booth capture."
+      }
+    }
+  }
+}
